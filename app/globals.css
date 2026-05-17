@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bone: oklch(0.957 0.014 92);
+  --color-bone-2: oklch(0.922 0.018 90);
+  --color-bone-3: oklch(0.882 0.020 88);
+  --color-forest: oklch(0.328 0.055 156);
+  --color-forest-deep: oklch(0.252 0.048 156);
+  --color-moss: oklch(0.482 0.072 150);
+  --color-copper: oklch(0.585 0.115 52);
+  --color-copper-deep: oklch(0.498 0.108 50);
+  --color-ink: oklch(0.245 0.022 140);
+  --color-ink-soft: oklch(0.435 0.026 138);
+  --font-display: var(--font-zilla);
+  --font-body: var(--font-albert);
+  --font-mono: var(--font-spline);
+}
+
+html {
+  background: oklch(0.957 0.014 92) !important;
+  color: oklch(0.245 0.022 140);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: oklch(0.957 0.014 92) !important;
+  color: oklch(0.245 0.022 140);
+  font-family: var(--font-albert), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* film-grain noise overlay */
+.gt-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes gt-rise {
+  from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.gt-reveal { opacity: 0; }
+.gt-reveal.is-in {
+  animation: gt-rise 0.8s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .gt-reveal { opacity: 1 !important; }
+}
